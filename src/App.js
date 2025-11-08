@@ -1,24 +1,33 @@
-import logo from './logo.svg';
-import './App.css';
+import { useEffect, useState } from "react";
+import ProductTable from "./Components/ProductTable";
+import SearchBar from "./Components/SearchBar";
+import Title from "./Components/Title";
+import FRUITS from "./Datas/Fruits";
 
 function App() {
+  const [showStock, setShowStock] = useState(false);
+  const [search, setSearch] = useState("");
+
+  const visibleProducts = FRUITS.filter((product) => {
+    return (!product.stock && showStock) ||
+      (search && !product.name.includes(search))
+      ? false
+      : true;
+  });
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Title />
+      <div className="container">
+        <SearchBar
+          search={search}
+          onSearchChange={setSearch}
+          showStock={showStock}
+          onStockChange={setShowStock}
+        />
+        <ProductTable products={visibleProducts} />
+      </div>
+    </>
   );
 }
 
